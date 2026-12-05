@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fruit Warehouse — Tagged 3D Process Model</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>
+:root{--bg:#101820;--panel:#1b2934;--line:#354958;--text:#eef4f7;--muted:#b8c7d0;--accent:#4bb4d7;--green:#73bd8a;--gold:#e4b85c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}header,main{max-width:1500px;margin:auto;padding:20px}h1{font-size:clamp(24px,3vw,36px);margin:0 0 5px}h2{font-size:20px;margin:0 0 12px}h3{font-size:15px;margin:0 0 6px}.muted{color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}button,.download{border:1px solid var(--line);border-radius:9px;background:#223441;color:white;padding:10px 14px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block}button.active{background:#14516a;border-color:var(--accent)}button:hover,.download:hover{border-color:var(--accent)}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:15px}.viewer{height:min(68vh,760px);min-height:420px;background:#dce5e7;border-radius:13px;overflow:hidden}model-viewer{width:100%;height:100%;background:linear-gradient(#edf2f2,#bdc9cb)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:12px}.taglist{display:grid;grid-template-columns:1fr;gap:8px;max-height:54vh;overflow:auto}.tag{display:grid;grid-template-columns:42px 1fr;gap:9px;align-items:start;padding:9px;border:1px solid #344957;border-radius:9px;background:#17242d}.num{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#28495a;color:#fff;font-weight:800}.tag p,.step p{margin:2px 0 0;color:var(--muted);font-size:13px}.step{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid #344957}.step:last-child{border:0}.stepnum{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#27523c;color:#fff;font-weight:800}.step strong{display:block}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{padding:13px;border-left:3px solid var(--gold);background:#25313a;border-radius:7px;color:#d6e0e5;font-size:13px}.downloads{display:flex;gap:9px;flex-wrap:wrap}.hidden{display:none}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.footer{color:var(--muted);font-size:12px;margin-top:15px}@media(max-width:900px){.layout{grid-template-columns:1fr}.viewer{height:55vh}.two{grid-template-columns:1fr}}
+
+.hotspot{border:0;border-radius:7px;background:#102a38eF;color:#fff;padding:5px 8px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 2px 9px #0008;cursor:pointer;transform:translateY(-50%);}
+.hotspot.physical{border:1px solid #e4b85c}.hotspot.digital{border:1px solid #4bb4d7;background:#064b68f2}.hotspot.process{border:1px solid #73bd8a;background:#17452ff2}
+.hotspot:hover,.hotspot:focus{outline:2px solid #fff;z-index:10}
+model-viewer::part(default-hotspot){border:0}
+.model-detail{position:absolute;left:14px;bottom:14px;z-index:5;max-width:min(390px,calc(100% - 28px));background:#101820ed;color:#eef4f7;border:1px solid #4b6879;border-radius:11px;padding:13px 15px;box-shadow:0 5px 22px #0005;display:none}
+.model-detail.open{display:block}.model-detail h3{font-size:16px;margin:0 0 5px}.model-detail p{margin:4px 0;color:#d0dce2;font-size:13px}.model-detail .close{float:right;padding:2px 8px;margin:-4px -6px 5px 8px}
+.viewer{position:relative}.tag-controls{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}.tag-controls label{font-size:12px;background:#223441;padding:7px 10px;border-radius:8px;border:1px solid var(--line)}
+@media(max-width:900px){.hotspot{font-size:10px;padding:4px 6px}}
+</style>
+</head>
+<body>
+<header><h1>Fruit Supply Chain Warehouse</h1><div class="muted">Interactive 3D model with detailed area tags, equipment names and operational process</div>
+<div class="toolbar"><button id="asis" class="active" onclick="switchModel('asis')">AS-IS · Current operation</button><button id="tobe" onclick="switchModel('tobe')">TO-BE · Digitalised operation</button><button onclick="resetView()">Reset camera</button><button onclick="toggleProcess()">Show / hide process</button></div>
+<div class="downloads"><a class="download" href="warehouse_AS_IS.glb" download>Download AS-IS GLB</a><a class="download" href="warehouse_TO_BE.glb" download>Download TO-BE GLB</a></div></header>
+<main><div class="layout"><section><div class="viewer"><model-viewer id="model" src="warehouse_AS_IS.glb" alt="Interactive tagged fruit warehouse model" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1" environment-image="neutral" camera-orbit="35deg 65deg 42m" field-of-view="35deg" min-camera-orbit="auto 10deg 10m" max-camera-orbit="auto 88deg 90m">
+<div slot="hotspot-physical-01" class="hotspot physical" data-position="2 0.35 1.8" data-normal="0 -1 0" data-tag="01">01 · Entry / Exit</div>
+<div slot="hotspot-physical-02" class="hotspot physical" data-position="15 17 2.0" data-normal="0 0 1" data-tag="02">02 · Main Conveyor</div>
+<div slot="hotspot-physical-03" class="hotspot physical" data-position="21 15.3 2.1" data-normal="0 0 1" data-tag="03">03 · Picking Counter</div>
+<div slot="hotspot-physical-04" class="hotspot physical" data-position="21 15.6 2.6" data-normal="0 0 1" data-tag="04">04 · Picking 1–8</div>
+<div slot="hotspot-physical-05" class="hotspot physical" data-position="18.2 12.7 1.9" data-normal="0 0 1" data-tag="05">05 · Fruit Table A</div>
+<div slot="hotspot-physical-06" class="hotspot physical" data-position="24 12.7 1.9" data-normal="0 0 1" data-tag="06">06 · Fruit Table B</div>
+<div slot="hotspot-physical-07" class="hotspot physical" data-position="8.2 14 2.8" data-normal="0 0 1" data-tag="07">07 · Packing 1–5</div>
+<div slot="hotspot-physical-08" class="hotspot physical" data-position="10.8 14 2.6" data-normal="0 0 1" data-tag="08">08 · Packing Rails</div>
+<div slot="hotspot-physical-09" class="hotspot physical" data-position="13.4 14.8 2.1" data-normal="0 0 1" data-tag="09">09 · Carton Materials</div>
+<div slot="hotspot-physical-10" class="hotspot physical" data-position="8 9.4 3.9" data-normal="0 0 1" data-tag="10">10 · Left Carton Racks</div>
+<div slot="hotspot-physical-11" class="hotspot physical" data-position="28.5 9.6 3.8" data-normal="0 0 1" data-tag="11">11 · Right Carton Racks</div>
+<div slot="hotspot-physical-12" class="hotspot physical" data-position="5.6 6.6 2.0" data-normal="0 0 1" data-tag="12">12 · Pallet Staging</div>
+<div slot="hotspot-physical-13" class="hotspot physical" data-position="29 13 2.0" data-normal="0 0 1" data-tag="13">13 · Working Desk</div>
+<div slot="hotspot-physical-14" class="hotspot physical" data-position="9.4 2.5 3.6" data-normal="0 0 1" data-tag="14">14 · Cold Room 6*</div>
+<div slot="hotspot-physical-15" class="hotspot physical" data-position="17.5 2.5 3.3" data-normal="0 0 1" data-tag="15">15 · Dry Inventory</div>
+<div slot="hotspot-physical-16" class="hotspot physical" data-position="23 2.5 3.4" data-normal="0 0 1" data-tag="16">16 · Hot Room</div>
+<div slot="hotspot-physical-17" class="hotspot physical" data-position="27.6 2.5 3.4" data-normal="0 0 1" data-tag="17">17 · Cold Room 1*</div>
+<div slot="hotspot-physical-18" class="hotspot physical" data-position="15 9 5.7" data-normal="0 0 1" data-tag="18">18 · Warehouse Structure</div>
+<div slot="hotspot-digital-D1" class="hotspot digital" data-position="28 11.7 3.0" data-normal="0 0 1" data-tag="D1">D1 · Order Dashboard</div>
+<div slot="hotspot-digital-D2" class="hotspot digital" data-position="23 14.9 2.0" data-normal="0 0 1" data-tag="D2">D2 · Picking Scanners</div>
+<div slot="hotspot-digital-D3" class="hotspot digital" data-position="8 13.1 2.0" data-normal="0 0 1" data-tag="D3">D3 · Packing Displays</div>
+<div slot="hotspot-digital-D4" class="hotspot digital" data-position="5.5 13.2 2.0" data-normal="0 0 1" data-tag="D4">D4 · Packing Scan</div>
+<div slot="hotspot-digital-D5" class="hotspot digital" data-position="12.8 10.1 1.8" data-normal="0 0 1" data-tag="D5">D5 · AI Carton Sizing</div>
+<div slot="hotspot-digital-D6" class="hotspot digital" data-position="27.7 4.8 3.0" data-normal="0 0 1" data-tag="D6">D6 · Temp / Humidity IoT</div>
+<div slot="hotspot-digital-D7" class="hotspot digital" data-position="25 16.5 2.1" data-normal="0 0 1" data-tag="D7">D7 · Conveyor Sensor</div>
+<div slot="hotspot-digital-D8" class="hotspot digital" data-position="6.9 6.6 2.1" data-normal="0 0 1" data-tag="D8">D8 · Dispatch Scan</div>
+<div slot="hotspot-digital-D9" class="hotspot digital" data-position="29 8.5 2.2" data-normal="0 0 1" data-tag="D9">D9 · IoT Gateway</div>
+</model-viewer>
+<div id="modelDetail" class="model-detail"><button class="close" onclick="closeDetail()">×</button><h3 id="detailTitle"></h3><p id="detailDescription"></p><p id="detailProcess"></p></div></div>
+<div class="tag-controls"><label><input id="showPhysical" type="checkbox" checked onchange="refreshHotspots()"> Physical area tags</label><label><input id="showDigital" type="checkbox" checked onchange="refreshHotspots()"> Digital technology tags</label></div>
+<div class="legend"><span><i class="dot" style="background:#e4b85c"></i>Physical warehouse elements</span><span><i class="dot" style="background:#4bb4d7"></i>Digital layer in TO-BE</span><span><i class="dot" style="background:#73bd8a"></i>Process sequence</span></div>
+<div class="panel" id="processPanel"><h2 id="processTitle">AS-IS process flow — manual operation</h2><div id="asisFlow">
+<div class="step"><div class="stepnum">1</div><div><strong>Fruit picking at picking station</strong><p>Workers select fruit at the picking station and prepare the picked items for order handling.</p></div></div>
+<div class="step"><div class="stepnum">2</div><div><strong>Transfer to packing via conveyor</strong><p>Picked fruit moves along the existing conveyor from the picking area toward the packing area.</p></div></div>
+<div class="step"><div class="stepnum">3</div><div><strong>Order packing at packing stations</strong><p>Workers receive fruit at the packing stations and pack items according to the order.</p></div></div>
+<div class="step"><div class="stepnum">4</div><div><strong>Order packing / completion check</strong><p>The packed order is checked and made ready for the delivery-partner handover.</p></div></div>
+<div class="step"><div class="stepnum">5</div><div><strong>Place packed order on delivery-partner pallet</strong><p>Completed cartons are staged on the pallet area for collection.</p></div></div>
+<div class="step"><div class="stepnum">6</div><div><strong>Order out for dispatch</strong><p>The delivery partner collects the staged order and it leaves through the entry/exit door.</p></div></div></div>
+<div id="tobeFlow" class="hidden">
+<div class="step"><div class="stepnum">1</div><div><strong>Digital order release and picking instruction</strong><p>Order details appear on the central order dashboard and picking-station displays; workers still pick fruit at the same stations.</p></div></div>
+<div class="step"><div class="stepnum">2</div><div><strong>Conveyor transfer with scan / status capture</strong><p>The same conveyor carries fruit to packing. Scanning points record item or batch movement and update status.</p></div></div>
+<div class="step"><div class="stepnum">3</div><div><strong>Guided packing and AI carton-size recommendation</strong><p>Packing displays show order instructions. The AI terminal recommends one of four available carton sizes; the worker selects and packs manually.</p></div></div>
+<div class="step"><div class="stepnum">4</div><div><strong>Digital order verification</strong><p>Barcode scanning confirms packed items against the order and updates packing completion and productivity status.</p></div></div>
+<div class="step"><div class="stepnum">5</div><div><strong>Digital pallet / dispatch staging record</strong><p>The existing pallet staging position is retained. A dispatch scan associates the completed order with its delivery partner.</p></div></div>
+<div class="step"><div class="stepnum">6</div><div><strong>Dispatch confirmation and status update</strong><p>Final barcode verification records handover and marks the order dispatched on the dashboard.</p></div></div></div></div>
+<div class="note"><b>Flow-preservation rule:</b> TO-BE keeps the same building, stations, conveyor, rooms, desks, storage and pallet zone. Digital devices are additions to the existing process; they do not represent a new route or relocated workstation.</div>
+</section>
+<aside>
+<div class="panel"><h2>Detailed naming tags</h2><div class="muted" style="font-size:12px;margin-bottom:10px">Tag IDs correspond to the supplied floor-plan process and the model's named components.</div><div class="taglist" id="tags"></div></div>
+<div class="panel"><h2>TO-BE digital technology tags</h2><div class="taglist">
+<div class="tag"><div class="num">D1</div><div><h3>Central order-management dashboard</h3><p>Displays incoming orders, order priority, picking status, packing status and dispatch status.</p></div></div>
+<div class="tag"><div class="num">D2</div><div><h3>Picking QR / barcode scanners</h3><p>Capture item, batch or order movement at the existing picking area.</p></div></div>
+<div class="tag"><div class="num">D3</div><div><h3>Packing instruction displays</h3><p>Show order-specific packing instructions at the existing packing stations.</p></div></div>
+<div class="tag"><div class="num">D4</div><div><h3>Barcode scanners at packing</h3><p>Verify packed products and associate cartons with the correct order.</p></div></div>
+<div class="tag"><div class="num">D5</div><div><h3>AI carton-size recommendation terminal</h3><p>Recommends the most suitable carton size from four available size options using product dimensions and order requirements.</p></div></div>
+<div class="tag"><div class="num">D6</div><div><h3>IoT temperature / humidity sensors</h3><p>Monitor environmental conditions near cold and hot rooms.</p></div></div>
+<div class="tag"><div class="num">D7</div><div><h3>Conveyor monitoring sensors</h3><p>Capture conveyor operating or movement status where practical.</p></div></div>
+<div class="tag"><div class="num">D8</div><div><h3>Dispatch verification terminal</h3><p>Scans the completed order at the existing pallet staging area before handover.</p></div></div>
+<div class="tag"><div class="num">D9</div><div><h3>IoT edge gateway</h3><p>Connects sensor and workstation data to the central monitoring system.</p></div></div>
+</div></div>
+</aside></div>
+<div class="panel" style="margin-top:14px"><h2>Physical area and object register</h2><div class="two" id="areaRegister"></div></div>
+<div class="footer">Conceptual model based on the supplied 2D sketch and warehouse photographs. Dimensions and exact equipment clearances are assumed; this is not a measured architectural survey. In the source sketch, the process is described as picking → conveyor transfer → packing → order completion → pallet staging → dispatch.</div>
+</main>
+<script>
+const tagData=[
+['01','Entry & exit door','Warehouse access point and final order exit route.'],['02','Main conveyor','Existing conveyor transfers picked fruit from picking toward packing.'],['03','Picking station counter','Continuous picking workbench with eight individual picking positions.'],['04','Picking positions 1–8','Eight operator positions with monitor, keyboard and divider components.'],['05','Fruit staging table A','First fruit staging surface below the picking counter.'],['06','Fruit staging table B','Second fruit staging surface below the picking counter.'],['07','Packing stations 1–5','Five manual packing workstations positioned beside the conveyor.'],['08','Packing rails / dividers','Existing physical guides at each packing workstation.'],['09','Open cartons and flat carton stacks','Carton materials stored at the packing stations.'],['10','Left-side carton storage racks','Shelving for cartons and packing materials.'],['11','Right-side carton storage racks','Additional carton and material storage shelving.'],['12','Pallet staging area','Packed orders are placed here for the delivery partner.'],['13','Working desk / office terminals','Existing working desks and computer positions.'],['14','Cold room 6*','Cold-storage room shown on the supplied sketch.'],['15','Dry product inventory','Dedicated dry-product inventory room / zone.'],['16','Hot room','Room identified as Hot Room in the supplied sketch.'],['17','Cold room 1*','Cold-storage room shown on the right side of the supplied sketch.'],['18','Warehouse floor and insulated walls','Rectangular warehouse envelope and circulation floor.']];
+const tagRoot=document.getElementById('tags');tagData.forEach(t=>{let e=document.createElement('div');e.className='tag';e.innerHTML=`<div class="num">${t[0]}</div><div><h3>${t[1]}</h3><p>${t[2]}</p></div>`;tagRoot.appendChild(e)});
+const areas=[['Picking zone','Fruit picking at eight positions; two fruit staging tables support the picking activity.'],['Conveyor transfer zone','The existing conveyor carries picked fruit toward the packing area.'],['Packing zone','Five manual packing stations; carton material remains stored at these stations and nearby racks.'],['Order / working desk zone','Existing desks and terminals support office and order-related work.'],['Storage and temperature-controlled rooms','Cold room 6*, dry product inventory, hot room and cold room 1* remain in their sketched positions.'],['Dispatch staging zone','Packed cartons are placed on pallets for delivery-partner collection and exit.']];
+const ar=document.getElementById('areaRegister');areas.forEach(a=>{let e=document.createElement('div');e.className='tag';e.innerHTML=`<div class="num">✓</div><div><h3>${a[0]}</h3><p>${a[1]}</p></div>`;ar.appendChild(e)});
+function switchModel(which){let a=which==='asis',v=document.getElementById('model');v.src=a?'warehouse_AS_IS.glb':'warehouse_TO_BE.glb';document.getElementById('asis').classList.toggle('active',a);document.getElementById('tobe').classList.toggle('active',!a);document.getElementById('processTitle').textContent=a?'AS-IS process flow — manual operation':'TO-BE process flow — digitally supported operation';document.getElementById('asisFlow').classList.toggle('hidden',!a);document.getElementById('tobeFlow').classList.toggle('hidden',a)}
+function resetView(){let v=document.getElementById('model');v.cameraOrbit='35deg 65deg 42m';v.fieldOfView='35deg'}function toggleProcess(){document.getElementById('processPanel').classList.toggle('hidden')}
+const detailData={
+'01':['Entry & Exit Door','Main access point used for staff, goods movement and final delivery-partner collection.','Process link: Step 6 — dispatched orders leave through this door.'],
+'02':['Main Conveyor','Existing conveyor transfers picked fruit from the picking area to the packing stations.','Process link: Step 2 — transfer to packing via conveyor.'],
+'03':['Picking Station Counter','Continuous work counter serving the fruit-picking operators.','Process link: Step 1 — fruit is picked at the picking station.'],
+'04':['Picking Positions 1–8','Eight individual operator positions with monitors, keyboards and dividers.','Process link: Step 1 — workers pick fruit against order requirements.'],
+'05':['Fruit Staging Table A','First existing fruit staging table; retained in its current position.','Process link: supports picking and preparation before conveyor transfer.'],
+'06':['Fruit Staging Table B','Second existing fruit staging table; retained in its current position.','Process link: supports picking and preparation before conveyor transfer.'],
+'07':['Packing Stations 1–5','Five manual packing workstations beside the conveyor.','Process link: Step 3 — workers pack fruit according to each order.'],
+'08':['Packing Rails / Dividers','Existing rails and dividers associated with the packing benches.','Process link: maintains the existing manual packing arrangement.'],
+'09':['Carton Materials','Open cartons and flat carton stacks used for packing orders.','Process link: Step 3 — cartons are selected and filled at packing.'],
+'10':['Left Carton Storage Racks','Existing storage racks for cartons and packing materials on the left side.','Process link: supplies carton materials to the packing activity.'],
+'11':['Right Carton Storage Racks','Existing storage racks for cartons and packing materials on the right side.','Process link: supplies carton materials to the packing activity.'],
+'12':['Pallet Staging Area','Existing pallet location for completed delivery-partner orders.','Process link: Step 5 — packed orders are placed on a delivery-partner pallet.'],
+'13':['Working Desk / Office Terminals','Existing working desk and computer position.','Process link: order administration and coordination; no relocation proposed.'],
+'14':['Cold Room 6*','Cold-storage room identified as “6* Cold room” in the supplied drawing.','Process link: storage environment; room position is retained.'],
+'15':['Dry Product Inventory','Dry product inventory zone identified in the supplied drawing.','Process link: inventory holding area; position is retained.'],
+'16':['Hot Room','Room identified as “Hot Room” in the supplied drawing.','Process link: room position is retained; TO-BE can add environmental monitoring.'],
+'17':['Cold Room 1*','Cold-storage room identified as “1* Cold room” in the supplied drawing.','Process link: storage environment; room position is retained.'],
+'18':['Warehouse Structure','Rectangular warehouse envelope, floor and insulated walls.','AS-IS and TO-BE use the same assumed building envelope.'],
+'D1':['Central Order Management Dashboard','Displays incoming orders, priorities, picking progress, packing status and dispatch status.','TO-BE process: Step 1 — digitally release orders and show picking instructions.'],
+'D2':['Picking QR / Barcode Scanners','Capture item, batch or order movement at the existing picking area.','TO-BE process: Step 1–2 — record picking and transfer status.'],
+'D3':['Packing Instruction Displays','Show order-specific packing instructions at the existing packing stations.','TO-BE process: Step 3 — guide the worker without changing the manual task.'],
+'D4':['Packing Barcode Scanner','Scan packed products/cartons and associate them with the correct order.','TO-BE process: Step 4 — digitally verify packed order contents.'],
+'D5':['AI Carton-Size Recommendation','AI terminal recommends one of four available carton sizes using product dimensions and order requirements. A worker still selects and packs the carton.','TO-BE process: Step 3 — AI-assisted carton selection.'],
+'D6':['IoT Temperature / Humidity Sensor','Monitors temperature and humidity near the temperature-controlled rooms.','TO-BE support: environmental data is sent to the monitoring dashboard.'],
+'D7':['Conveyor Monitoring Sensor','Captures conveyor operating or movement status at a practical sensor point.','TO-BE process: Step 2 — provides transfer status; conveyor route remains unchanged.'],
+'D8':['Dispatch Verification Terminal','Scans the completed order at the existing pallet staging position before handover.','TO-BE process: Step 5–6 — associate order with delivery partner and confirm dispatch.'],
+'D9':['IoT Edge Gateway','Connects sensor and workstation data to the central monitoring system.','TO-BE support: consolidates connected device data for monitoring.']};
+function openDetail(id){const d=detailData[id];if(!d)return;document.getElementById('detailTitle').textContent=id+' · '+d[0];document.getElementById('detailDescription').textContent=d[1];document.getElementById('detailProcess').textContent=d[2];document.getElementById('modelDetail').classList.add('open')}
+function closeDetail(){document.getElementById('modelDetail').classList.remove('open')}
+function refreshHotspots(){const m=document.getElementById('model'),isToBe=m.src.includes('warehouse_TO_BE');m.querySelectorAll('.hotspot').forEach(h=>{const digital=h.classList.contains('digital');h.style.display=(digital?isToBe&&document.getElementById('showDigital').checked:document.getElementById('showPhysical').checked)?'block':'none'})}
+document.getElementById('model').addEventListener('load',()=>{refreshHotspots();document.querySelectorAll('.hotspot').forEach(h=>{h.addEventListener('click',()=>openDetail(h.dataset.tag))})});
+const originalSwitchModel=switchModel;switchModel=function(which){originalSwitchModel(which);closeDetail();setTimeout(refreshHotspots,100)};
+</script></body></html>
